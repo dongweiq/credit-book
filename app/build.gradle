@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.shuzhangben.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.shuzhangben.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName '2.0'
+        // 只打 64 位：离线语音运行库约 31MB，32 位老机型内存也扛不住两个模型同时常驻。
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// 语音识别与朗读全部在本机离线完成，随包携带：
+//   libs/sherpa-onnx-1.13.8.jar   sherpa-onnx 的 Java/Kotlin 接口（Apache-2.0）
+//   libs/kotlin-stdlib-1.9.24.jar 上面那个 jar 需要的 Kotlin 运行时（Apache-2.0）
+//   jniLibs/arm64-v8a/*.so        sherpa-onnx + onnxruntime 原生库
+//   assets/asr/*                  流式中文识别模型 small-ctc-zh-int8（Apache-2.0，26MB）
+//   assets/tts/*                  中文朗读模型 piper zh_CN-chaowen-medium-int8（CC0，19MB）
+dependencies {
+    implementation files('libs/sherpa-onnx-1.13.8.jar', 'libs/kotlin-stdlib-1.9.24.jar')
+}

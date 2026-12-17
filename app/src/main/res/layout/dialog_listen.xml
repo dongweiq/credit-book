@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/card"
+    android:orientation="vertical"
+    android:paddingLeft="22dp"
+    android:paddingRight="22dp"
+    android:paddingTop="22dp"
+    android:paddingBottom="18dp">
+
+    <TextView
+        android:id="@+id/tv_listen_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="serif"
+        android:text="请说一句"
+        android:textColor="@color/ink"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tv_listen_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="比如：老张拿两条烟 四十五块"
+        android:textColor="@color/soft"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/tv_listen_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_input"
+        android:gravity="center_vertical"
+        android:minHeight="96dp"
+        android:padding="14dp"
+        android:text="…"
+        android:textColor="@color/ink"
+        android:textSize="26sp" />
+
+    <TextView
+        android:id="@+id/tv_listen_state"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="正在准备语音…"
+        android:textColor="@color/accent"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/btn_listen_done"
+        style="@style/BtnGreen"
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:layout_marginTop="12dp"
+        android:text="说完了"
+        android:textSize="21sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btn_listen_cancel"
+        style="@style/BtnGhost"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="8dp"
+        android:text="不说了，改成打字"
+        android:textSize="16sp" />
+</LinearLayout>

@@ -1,0 +1,18 @@
+# Gradle / Android build output
+.gradle/
+build/
+app/build/
+out/
+*.iml
+.idea/
+captures/
+.cxx/
+
+# Local machine SDK path (run `gradle` once or set sdk.dir yourself)
+local.properties
+
+# Built packages: published on GitHub Releases, not committed
+*.apk
+*.aab
+*.ap_
+*.dex
